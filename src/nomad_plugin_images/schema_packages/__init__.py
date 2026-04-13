@@ -1,17 +1,18 @@
 from nomad.config.models.plugins import SchemaPackageEntryPoint
-from pydantic import Field
 
 
-class NewSchemaPackageEntryPoint(SchemaPackageEntryPoint):
-    parameter: int = Field(0, description='Custom configuration parameter')
+class ImageAnalysisEntryPoint(SchemaPackageEntryPoint):
+    """Entry point for the Image Analysis schema package."""
 
     def load(self):
-        from nomad_plugin_images.schema_packages.schema_package import m_package
+        from nomad_plugin_images.schema_packages.image_analysis import m_package
 
         return m_package
 
 
-schema_package_entry_point = NewSchemaPackageEntryPoint(
-    name='NewSchemaPackage',
-    description='New schema package entry point configuration.',
+image_analysis = ImageAnalysisEntryPoint(
+    name='Image Analysis',
+    description='Schema package for image analysis data (resolution, ROI, metadata)',
 )
+
+schema_package_entry_point = image_analysis
